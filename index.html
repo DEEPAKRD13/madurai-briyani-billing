@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Madurai Briyani - Restaurant Billing</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand-mark">
+        <span class="brand-initial">MB</span>
+        <span class="brand-text">Madurai Briyani</span>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="hero no-print" aria-label="Madurai Briyani banner">
+        <div class="hero-overlay">
+          <div class="hero-title">Madurai Briyani</div>
+          <div class="hero-subtitle">Freshly prepared • Fast service • Traditional taste</div>
+        </div>
+      </section>
+
+      <section id="addItemPanel" class="panel no-print">
+        <h2>Add Item</h2>
+        <form id="addItemForm" class="form-grid">
+          <label class="field">
+            <span>Item name</span>
+            <input id="itemName" name="itemName" type="text" placeholder="e.g., Burger" required />
+          </label>
+
+          <label class="field">
+            <span>Price</span>
+            <input id="itemPrice" name="itemPrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g., 199.00" required />
+          </label>
+
+          <label class="field">
+            <span>Image (optional)</span>
+            <input id="itemImage" name="itemImage" type="file" accept="image/*" />
+          </label>
+
+          <button id="addItemBtn" class="btn btn-primary" type="submit">Add Item</button>
+        </form>
+
+        <div id="addItemError" class="msg error" role="alert" aria-live="polite"></div>
+      </section>
+
+      <section id="menuPanel" class="panel no-print">
+        <h2>Menu</h2>
+        <div id="menuGrid" class="menu-grid" aria-label="Menu items grid"></div>
+      </section>
+
+      <section id="currentBillPanel" class="panel">
+        <div id="printArea">
+          <div class="panel-header">
+            <div>
+              <h2 id="billTitle">Current Bill</h2>
+              <div class="receipt-submeta">
+                <div class="receipt-line">
+                  <span class="receipt-label">Restaurant</span>
+                  <span id="receiptRestaurant" class="receipt-value">Madurai Briyani</span>
+                </div>
+                <div class="receipt-line">
+                  <span class="receipt-label">Bill No</span>
+                  <span id="receiptBillNo" class="receipt-value">BILL-0001</span>
+                </div>
+                <div class="receipt-line">
+                  <span class="receipt-label">Date & Time</span>
+                  <span id="receiptDateTime" class="receipt-value">--</span>
+                </div>
+              </div>
+            </div>
+            <div class="totals">
+              <div class="totals-row">
+                <span>Subtotal</span>
+                <span id="subtotalAmount" class="amount">₹0.00</span>
+              </div>
+              <div class="totals-row total">
+                <span>Total</span>
+                <span id="totalAmount" class="amount">₹0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="billLines" class="bill-lines" aria-live="polite"></div>
+          <div id="emptyBillState" class="empty-state">Click an item image to add it to the bill.</div>
+
+          <div class="receipt-footer">
+            Thank you! Please visit again.
+          </div>
+        </div>
+      </section>
+
+      <section id="actionsPanel" class="panel actions no-print">
+        <h2>Actions</h2>
+        <div class="actions-row">
+          <button id="printBtn" class="btn" type="button">Print Statement</button>
+          <button id="saveBillBtn" class="btn btn-success" type="button">Save Bill</button>
+        </div>
+        <div id="saveBillStatus" class="msg"></div>
+
+        <div class="actions-row download-row">
+          <button id="downloadStatementCsvBtn" class="btn btn-primary" type="button">Download Statement (CSV)</button>
+          <button id="downloadStatementExcelBtn" class="btn btn-primary" type="button">Download Statement (Excel)</button>
+          <button id="downloadStatementJsonBtn" class="btn btn-primary" type="button">Download Statement (JSON)</button>
+          <button id="downloadStatementPdfBtn" class="btn btn-primary" type="button">Download Statement (PDF)</button>
+        </div>
+        <div id="statementDownloadStatus" class="msg"></div>
+      </section>
+
+      <section id="historyPanel" class="panel no-print">
+        <div class="history-header">
+          <h2>Billing History</h2>
+          <div class="history-downloads" aria-label="History downloads">
+            <button id="downloadHistoryCsvBtn" class="btn btn-primary" type="button">CSV</button>
+            <button id="downloadHistoryExcelBtn" class="btn btn-primary" type="button">Excel</button>
+            <button id="downloadHistoryJsonBtn" class="btn btn-primary" type="button">JSON</button>
+            <button id="downloadHistoryPdfBtn" class="btn btn-primary" type="button">PDF</button>
+          </div>
+        </div>
+
+        <div class="history-note">Saved on this device only.</div>
+        <div id="historyDownloadStatus" class="msg"></div>
+
+        <div class="table-wrap">
+          <table class="history-table" role="table" aria-label="Billing history">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Items</th>
+                <th>Subtotal</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="historyEmptyState" class="empty-state">No billing history yet.</div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
